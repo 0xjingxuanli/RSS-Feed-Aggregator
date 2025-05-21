@@ -1,0 +1,17 @@
+__pycache__/
+.env
+.vscode/
+.idea/
+.DS_Store
+*.log
+.eggs/
+*.egg-info/
+.venv/
+coverage/
+.pytest_cache/
+
+# random shuffle of existing lines (requirement)
+.DS_Store
+__pycache__/
+.venv/
+

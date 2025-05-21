@@ -1,0 +1,13 @@
+[project]
+name = "rss-feed-aggregator"
+version = "0.1.0"
+description = "Personal RSS feed CLI aggregator"
+authors = [{name="Solo Dev"}]
+requires-python = ">=3.9"
+
+[project.scripts]
+rssagg = "rss_agg.cli:main"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
