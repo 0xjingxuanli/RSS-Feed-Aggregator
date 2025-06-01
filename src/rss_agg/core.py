@@ -22,7 +22,16 @@ def fetch(url, timeout=12):
         return r.read()
 
 def aggregate(argv):
+    # Optional: read feeds from a local YAML file if present
     feeds = DEFAULT_FEEDS
+    cfg = pathlib.Path('feeds.yaml')
+    if cfg.exists():
+        try:
+            import yaml  # type: ignore
+            feeds = [str(u) for u in yaml.safe_load(cfg.read_text()).get('feeds', [])] or DEFAULT_FEEDS
+        except Exception:
+            # silently fall back; we don't want runtime deps to be strict here
+            pass
     out = []
     for u in feeds:
         try:
